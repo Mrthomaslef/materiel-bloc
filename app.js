@@ -80,6 +80,17 @@
   const MODS = [["all", "Tous"], ["cryo", "❄️ Cryo"], ["rf-tumeur", "🔥 RF tumeurs"], ["rf-os", "🦴 RF os"], ["rf-neuro", "🧠 RF nerfs"], ["ect", "⚡ ECT"]];
   let fMod = S.fMod || "all";
   const devKey = d => d.modality === "rf" ? "rf-" + d.family : d.modality;
+  /* Aiguilles les plus utilisées à Cochin (trames CRO officielles + check-list bloc de l'Agenda RI) */
+  const TOP = {
+    "bsc-icerod": { r: 1, use: "Cryo de référence parties molles : 2 aiguilles (trame CRO)" },
+    "mdt-osteocool-20": { r: 2, use: "2 sondes OCP 20 mm + trocarts, puis cimentoplastie" },
+    "stryker-venom-20": { r: 3, use: "RF géniculés (3 canules) et RF de nerf" },
+    "bsc-iceseed": { r: 4, use: "Cryoneurolyse et Morton (IceSeed Cx 100 / Cx 175)" },
+    "sie-vprobe24": { r: 5, use: "Cryoablation osseuse" },
+    "mdt-osteocool-10": { r: 6, use: "OCP 10 mm : petites lésions vertébrales" },
+    "mdt-cooltip-07": { r: 7, use: "Ostéome ostéoïde (Cool-tip 7-150)" },
+  };
+  const topTag = d => TOP[d.id] ? `<span class="tag top">⭐ Cochin n°${TOP[d.id].r}</span>` : (d.cochin ? `<span class="tag cochin">Cochin</span>` : "");
   function renderChips() {
     $("#mod-chips").innerHTML = MODS.map(([v, l]) => `<button class="chip ${fMod === v ? "on" : ""}" data-v="${v}">${l}</button>`).join("");
     $("#mod-chips").querySelectorAll("button").forEach(b => b.onclick = () => {
@@ -98,18 +109,23 @@
   }
   function renderList() {
     const manu = $("#f-manu").value, q = $("#f-q").value.trim().toLowerCase(), coch = $("#f-cochin").checked;
-    const list = D.devices.filter(d => (fMod === "all" || devKey(d) === fMod) && (!manu || d.manufacturer === manu) && (!coch || d.cochin) &&
+    const all = D.devices.filter(d => (fMod === "all" || devKey(d) === fMod) && (!manu || d.manufacturer === manu) && (!coch || d.cochin) &&
       (!q || `${d.name} ${d.manufacturer} ${d.system} ${d.variant} ${d.origin}`.toLowerCase().includes(q)));
-    $("#dev-list").innerHTML = list.map(d => `
-      <button class="card" data-id="${d.id}">
+    const top = all.filter(d => TOP[d.id]).sort((a, b) => TOP[a.id].r - TOP[b.id].r), rest = all.filter(d => !TOP[d.id]);
+    const card = d => `
+      <button class="card${TOP[d.id] ? " is-top" : ""}" data-id="${d.id}">
         ${zoneSVG(d.zones, { mod: d.modality, mini: true })}
         <div class="ct">
           <h3>${esc(d.name)}</h3>
           <p class="m">${esc(d.manufacturer)} · ${esc(d.system)}${d.gauge ? " · " + esc(d.gauge) : ""}</p>
           <div class="dims">${dimsTxt(d)}</div>
-          <div><span class="tag ${d.modality}">${d.modality === "cryo" ? "Cryo" : d.family === "os" ? "RF os" : d.family === "neuro" ? "RF nerf" : "RF"}</span>${d.cochin ? `<span class="tag cochin">Cochin</span>` : ""}<span class="conf ${d.confidence}">${confLbl[d.confidence]}</span></div>
+          <div>${TOP[d.id] ? `<div class="top-use">${esc(TOP[d.id].use)}</div>` : ""}
+          <div><span class="tag ${d.modality}">${d.modality === "cryo" ? "Cryo" : d.family === "os" ? "RF os" : d.family === "neuro" ? "RF nerf" : "RF"}</span>${topTag(d)}<span class="conf ${d.confidence}">${confLbl[d.confidence]}</span></div>
         </div>
-      </button>`).join("") || `<p class="disclaimer">Aucun dispositif pour ces filtres.</p>`;
+      </button>`;
+    $("#dev-list").innerHTML = !all.length ? `<p class="disclaimer">Aucun dispositif pour ces filtres.</p>` :
+      (top.length ? `<h2 class="list-h">⭐ Les plus utilisées à Cochin</h2><div class="cards">${top.map(card).join("")}</div>` : "") +
+      (rest.length ? `<h2 class="list-h">${top.length ? "Autres dispositifs" : "Dispositifs"}</h2><div class="cards">${rest.map(card).join("")}</div>` : "");
     $("#dev-list").querySelectorAll(".card").forEach(c => c.onclick = () => openDevice(c.dataset.id));
   }
   ["#f-manu", "#f-cochin"].forEach(s => $(s).addEventListener("change", renderList));
@@ -137,7 +153,8 @@
       ${multi ? `<p class="hint">Multi-aiguilles : coupe axiale largeur × profondeur (mm), espacement optimal ${esc(d.spacing)} (l'espacement exact du test n'est pas précisé par le constructeur).</p>` : ""}` : `<p class="warn">Aucune abaque chiffrée publiée par le constructeur.</p>`;
     openSheet(`
       <h2 style="margin-right:40px">${esc(d.name)}</h2>
-      <div><span class="tag ${d.modality}">${d.modality === "cryo" ? "Cryoablation" : "Radiofréquence"}</span>${d.cochin ? `<span class="tag cochin">Cochin : ${esc(d.cochin)}</span>` : ""}<span class="conf ${d.confidence}">${confLbl[d.confidence]}</span></div>
+      <div><span class="tag ${d.modality}">${d.modality === "cryo" ? "Cryoablation" : "Radiofréquence"}</span>${TOP[d.id] ? `<span class="tag top">⭐ Cochin n°${TOP[d.id].r}</span>` : d.cochin ? `<span class="tag cochin">Cochin : ${esc(d.cochin)}</span>` : ""}<span class="conf ${d.confidence}">${confLbl[d.confidence]}</span></div>
+      ${TOP[d.id] ? `<p class="top-banner">⭐ Utilisation courante à Cochin : ${esc(TOP[d.id].use)}</p>` : ""}
       ${multi ? `<div class="seg" id="nsel" style="margin-top:12px">${[1, ...d.multi.map(m => m.n)].map(n => `<button data-n="${n}" class="${n === nSel ? "on" : ""}">${n} aiguille${n > 1 ? "s" : ""}</button>`).join("")}</div>` : ""}
       ${zoneSVG(zones, { mod: d.modality, axial, n: nSel, tumor })}
       ${tbl}
@@ -188,15 +205,15 @@
     res.sort((a, b) => a.n - b.n || a.w - b.w);
     const best = new Map();
     res.forEach(r => { if (!best.has(r.d.id)) best.set(r.d.id, r); });
-    const out = [...best.values()].sort((a, b) => a.n - b.n || a.w - b.w);
+    const out = [...best.values()].sort((a, b) => a.n - b.n || (TOP[a.d.id] ? 0 : 1) - (TOP[b.d.id] ? 0 : 1) || a.w - b.w);
     $("#plan-res").innerHTML = out.length ? out.map(r => `
-      <button class="card" data-id="${r.d.id}" data-n="${r.n}">
+      <button class="card${TOP[r.d.id] ? " is-top" : ""}" data-id="${r.d.id}" data-n="${r.n}">
         ${zoneSVG([{ t: r.t, w: r.w, l: r.l, d: r.l }], { mod: pMod, mini: true, axial: r.axial, n: r.n, tumor: { w: pw, l: r.axial ? pw : (pl || pw), m } })}
         <div class="ct">
           <h3>${r.n > 1 ? `<b>${r.n} ×</b> ` : ""}${esc(r.d.name)}</h3>
           <p class="m">${esc(r.d.manufacturer)} · ${esc(r.t)} : ${fmt(r.w)} × ${fmt(r.l)} mm${r.axial ? " (coupe axiale)" : ""}</p>
           <div class="dims">Marge latérale obtenue ≈ <b>${fmt((Math.min(r.w, r.l || r.w) - pw) / 2)} mm</b>${r.lenUnknown ? ` · <span class="warn">longueur non publiée</span>` : ""}${r.invivo ? ` · <span class="warn">in vivo : ${fmt(r.invivo.w)} × ${fmt(r.invivo.l)}</span>` : ""}</div>
-          <div><span class="conf ${r.d.confidence}">${confLbl[r.d.confidence]}</span>${r.d.cochin ? `<span class="tag cochin">Cochin</span>` : ""}</div>
+          <div>${topTag(r.d)}<span class="conf ${r.d.confidence}">${confLbl[r.d.confidence]}</span></div>
         </div>
       </button>`).join("") : `<p class="disclaimer">Aucune configuration publiée ne couvre ${fmt(reqW)} mm${pMod === "cryo" ? " avec cette isotherme : envisager plus d'aiguilles, plusieurs positions ou des pull-backs" : " : envisager plusieurs positions / électrodes ou une autre technique"}.</p>`;
     $("#plan-res").querySelectorAll(".card").forEach(c => c.onclick = () => openDevice(c.dataset.id, +c.dataset.n, { w: pw, l: +c.dataset.n > 1 ? pw : (pl || pw), m }));
@@ -461,7 +478,7 @@
 
   /* ---------------- Service worker ---------------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("sw.js?v=3").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=4").catch(() => {});
   }
 
   /* ---------------- Init ---------------- */
