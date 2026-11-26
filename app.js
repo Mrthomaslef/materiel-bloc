@@ -84,11 +84,13 @@
   const TOP = {
     "bsc-icerod": { r: 1, use: "Cryo de référence parties molles : 2 aiguilles (trame CRO)" },
     "mdt-osteocool-20": { r: 2, use: "2 sondes OCP 20 mm + trocarts, puis cimentoplastie" },
-    "stryker-venom-20": { r: 3, use: "RF géniculés (3 canules) et RF de nerf" },
-    "bsc-iceseed": { r: 4, use: "Cryoneurolyse et Morton (IceSeed Cx 100 / Cx 175)" },
-    "sie-vprobe24": { r: 5, use: "Cryoablation osseuse" },
-    "mdt-osteocool-10": { r: 6, use: "OCP 10 mm : petites lésions vertébrales" },
-    "mdt-cooltip-07": { r: 7, use: "Ostéome ostéoïde (Cool-tip 7-150)" },
+    "mdt-cooltip-07": { r: 3, use: "RF Covidien 7-150 : ostéome ostéoïde, petites lésions" },
+    "mdt-cooltip-10": { r: 4, use: "RF Covidien 10-150" },
+    "mdt-cooltip-20": { r: 5, use: "RF Covidien 20-150 : lésions plus volumineuses" },
+    "stryker-venom-20": { r: 6, use: "RF géniculés (3 canules) et RF de nerf" },
+    "bsc-iceseed": { r: 7, use: "Cryoneurolyse et Morton (IceSeed Cx 100 / Cx 175)" },
+    "sie-vprobe24": { r: 8, use: "Cryoablation osseuse" },
+    "mdt-osteocool-10": { r: 9, use: "OCP 10 mm : petites lésions vertébrales" },
   };
   const topTag = d => TOP[d.id] ? `<span class="tag top">⭐ Cochin n°${TOP[d.id].r}</span>` : (d.cochin ? `<span class="tag cochin">Cochin</span>` : "");
   function renderChips() {
@@ -478,7 +480,7 @@
 
   /* ---------------- Service worker ---------------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("sw.js?v=4").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=5").catch(() => {});
   }
 
   /* ---------------- Init ---------------- */

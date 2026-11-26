@@ -193,7 +193,7 @@ window.ABAQUES_DATA = {
 
     /* ========================= RADIOFRÉQUENCE — TUMEURS ========================= */
     {
-      id: "mdt-cooltip-07", modality: "rf", family: "tumeur", manufacturer: "Medtronic", origin: "Covidien",
+      id: "mdt-cooltip-07", modality: "rf", family: "tumeur", manufacturer: "Covidien (Medtronic)", origin: "Cool-tip",
       system: "Cool-tip E Series", name: "Cool-tip 0,7 cm (RFA1507 / ACT1507)", variant: "≈ 15 cm", gauge: "17G", active_mm: 7,
       agent: "Monopolaire refroidie · contrôle par impédance · 200 W max", protocol: null,
       zones: [], spacing: null, multi: null,
@@ -202,7 +202,7 @@ window.ABAQUES_DATA = {
       sources: [{ label: "Covidien E Series — catalogue 2012", url: "http://docs.exhausmed.com/DOCS/COVIDIEN/2012/Catalogues/doc264404.PDF" }]
     },
     {
-      id: "mdt-cooltip-10", modality: "rf", family: "tumeur", manufacturer: "Medtronic", origin: "Covidien",
+      id: "mdt-cooltip-10", modality: "rf", family: "tumeur", manufacturer: "Covidien (Medtronic)", origin: "Cool-tip",
       system: "Cool-tip E Series", name: "Cool-tip 1 cm (RFA1510)", variant: "15 cm", gauge: "17G", active_mm: 10,
       agent: "Monopolaire refroidie · contrôle par impédance", protocol: null,
       zones: [], spacing: null, multi: null,
@@ -211,7 +211,7 @@ window.ABAQUES_DATA = {
       sources: [{ label: "Covidien E Series — catalogue", url: "http://docs.exhausmed.com/DOCS/COVIDIEN/2012/Catalogues/doc264404.PDF" }]
     },
     {
-      id: "mdt-cooltip-20", modality: "rf", family: "tumeur", manufacturer: "Medtronic", origin: "Covidien",
+      id: "mdt-cooltip-20", modality: "rf", family: "tumeur", manufacturer: "Covidien (Medtronic)", origin: "Cool-tip",
       system: "Cool-tip E Series", name: "Cool-tip 2 cm (RFA1020 / 1520 / 2020)", variant: "10 / 15 / 20 cm", gauge: "17G", active_mm: 20,
       agent: "Monopolaire refroidie · contrôle par impédance", protocol: "Ex vivo (organe non précisé) — « jusqu'à »",
       zones: [{ t: "Zone", w: 23, l: 26 }], spacing: null, multi: null,
@@ -220,7 +220,7 @@ window.ABAQUES_DATA = {
       sources: [{ label: "Endovascular Today — device guide", url: "https://evtoday.com/device-guide/us/ablation-devices" }]
     },
     {
-      id: "mdt-cooltip-30", modality: "rf", family: "tumeur", manufacturer: "Medtronic", origin: "Covidien",
+      id: "mdt-cooltip-30", modality: "rf", family: "tumeur", manufacturer: "Covidien (Medtronic)", origin: "Cool-tip",
       system: "Cool-tip E Series", name: "Cool-tip 3 cm (RFA1030 → 2530)", variant: "10 / 15 / 20 / 25 cm", gauge: "17G", active_mm: 30,
       agent: "Monopolaire refroidie · contrôle par impédance", protocol: "Ex vivo — « jusqu'à » · 12 min standard",
       zones: [{ t: "Zone (ex vivo)", w: 31, l: 37 }, { t: "Foie porcin in vivo 12 min", w: 18, l: 36 }], spacing: null, multi: null,
@@ -232,7 +232,7 @@ window.ABAQUES_DATA = {
       ]
     },
     {
-      id: "mdt-cooltip-cluster", modality: "rf", family: "tumeur", manufacturer: "Medtronic", origin: "Covidien",
+      id: "mdt-cooltip-cluster", modality: "rf", family: "tumeur", manufacturer: "Covidien (Medtronic)", origin: "Cool-tip",
       system: "Cool-tip E Series", name: "Cool-tip Cluster 3 × 2,5 cm (RFAC)", variant: "3 aiguilles à 5 mm · 10 / 15 / 20 cm", gauge: "3 × 17G", active_mm: 25,
       agent: "Monopolaire refroidie · impédance", protocol: "Ex vivo « jusqu'à » · 12 min",
       zones: [{ t: "Zone (ex vivo)", w: 42, l: 45 }, { t: "Foie porcin in vivo 12 min", w: 25, l: 38 }], spacing: null, multi: null,
@@ -241,7 +241,7 @@ window.ABAQUES_DATA = {
       sources: [{ label: "Endovascular Today", url: "https://evtoday.com/device-guide/us/ablation-devices" }, { label: "PMC4287407", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4287407/" }]
     },
     {
-      id: "mdt-cooltip-multi3", modality: "rf", family: "tumeur", manufacturer: "Medtronic", origin: "Covidien",
+      id: "mdt-cooltip-multi3", modality: "rf", family: "tumeur", manufacturer: "Covidien (Medtronic)", origin: "Cool-tip",
       system: "Cool-tip E Series + switching", name: "Kit multiple 3 × 3 cm (RFA15303)", variant: "aussi kit de 2 (RFA15302)", gauge: "3 × 17G", active_mm: 30,
       agent: "Monopolaire commutée (switching)", protocol: "Ex vivo « jusqu'à »",
       zones: [{ t: "Zone (ex vivo)", w: 52, l: 55 }], spacing: null, multi: null,
@@ -250,7 +250,7 @@ window.ABAQUES_DATA = {
       sources: [{ label: "Endovascular Today", url: "https://evtoday.com/device-guide/us/ablation-devices" }]
     },
     {
-      id: "mdt-cooltip-multi4", modality: "rf", family: "tumeur", manufacturer: "Medtronic", origin: "Covidien",
+      id: "mdt-cooltip-multi4", modality: "rf", family: "tumeur", manufacturer: "Covidien (Medtronic)", origin: "Cool-tip",
       system: "Cool-tip E Series + switching", name: "Kit multiple 3 × 4 cm (RFA15403)", variant: "", gauge: "3 × 17G", active_mm: 40,
       agent: "Monopolaire commutée", protocol: "Ex vivo « jusqu'à »",
       zones: [{ t: "Zone (ex vivo)", w: 65, l: 67 }], spacing: null, multi: null, notes: [],
