@@ -82,15 +82,18 @@
   const devKey = d => d.modality === "rf" ? "rf-" + d.family : d.modality;
   /* Aiguilles les plus utilisées à Cochin (trames CRO officielles + check-list bloc de l'Agenda RI) */
   const TOP = {
-    "bsc-icerod": { r: 1, use: "Cryo de référence parties molles : 2 aiguilles (trame CRO)" },
-    "mdt-osteocool-20": { r: 2, use: "2 sondes OCP 20 mm + trocarts, puis cimentoplastie" },
-    "mdt-cooltip-07": { r: 3, use: "RF Covidien 7-150 : ostéome ostéoïde, petites lésions" },
-    "mdt-cooltip-10": { r: 4, use: "RF Covidien 10-150" },
-    "mdt-cooltip-20": { r: 5, use: "RF Covidien 20-150 : lésions plus volumineuses" },
-    "stryker-venom-20": { r: 6, use: "RF géniculés (3 canules) et RF de nerf" },
-    "bsc-iceseed": { r: 7, use: "Cryoneurolyse et Morton (IceSeed Cx 100 / Cx 175)" },
-    "sie-vprobe24": { r: 8, use: "Cryoablation osseuse" },
-    "mdt-osteocool-10": { r: 9, use: "OCP 10 mm : petites lésions vertébrales" },
+    "bsc-icerod": { r: 1, use: "Cryo Boston de référence parties molles : 2 aiguilles (trame CRO)" },
+    "bsc-icesphere": { r: 2, use: "Cryo Boston : petites lésions, zone sphérique" },
+    "bsc-iceforce-cx": { r: 3, use: "Cryo Boston 14G : grosses masses / debulking" },
+    "bsc-iceseed": { r: 4, use: "Cryoneurolyse et Morton (IceSeed Cx 100 / Cx 175)" },
+    "sie-vprobe24": { r: 5, use: "Cryo Varian : cible osseuse" },
+    "sie-vprobe38": { r: 6, use: "Cryo Varian 3,8 mm : grosses lésions (abaque non publiée)" },
+    "mdt-osteocool-20": { r: 7, use: "2 sondes OCP 20 mm + trocarts, puis cimentoplastie" },
+    "mdt-osteocool-10": { r: 8, use: "OCP 10 mm : petites lésions vertébrales" },
+    "mdt-cooltip-07": { r: 9, use: "RF Covidien 7-150 : ostéome ostéoïde, petites lésions" },
+    "mdt-cooltip-10": { r: 10, use: "RF Covidien 10-150" },
+    "mdt-cooltip-20": { r: 11, use: "RF Covidien 20-150 : lésions plus volumineuses" },
+    "stryker-venom-20": { r: 12, use: "RF géniculés (3 canules) et RF de nerf" },
   };
   const topTag = d => TOP[d.id] ? `<span class="tag top">⭐ Cochin n°${TOP[d.id].r}</span>` : (d.cochin ? `<span class="tag cochin">Cochin</span>` : "");
   function renderChips() {
@@ -480,7 +483,7 @@
 
   /* ---------------- Service worker ---------------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("sw.js?v=5").catch(() => {});
+    navigator.serviceWorker.register("sw.js?v=6").catch(() => {});
   }
 
   /* ---------------- Init ---------------- */

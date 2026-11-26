@@ -152,7 +152,7 @@ window.ABAQUES_DATA = {
       ]
     },
     {
-      id: "sie-vprobe24", modality: "cryo", manufacturer: "Siemens Healthineers", origin: "ex-Endocare / HealthTronics / Varian",
+      id: "sie-vprobe24", modality: "cryo", manufacturer: "Varian (Siemens Healthineers)", origin: "ex-Endocare / HealthTronics",
       system: "Cryocare CS", name: "V-Probe 2.4", variant: "glace variable (curseur 1,5 → 5 cm)", gauge: "≈13G", diameter_mm: 2.4,
       agent: "Argon (décongélation hélium)", protocol: "Modèle tissulaire 32 °C · 10-5-10 min · réglage 3 cm (étude, pas abaque constructeur)",
       zones: [{ t: "≈ −2 °C (bord du glaçon)", w: 43, l: null }, { t: "−20 °C", w: 26, l: null }, { t: "−40 °C", w: 19, l: null }],
@@ -169,7 +169,7 @@ window.ABAQUES_DATA = {
       ]
     },
     {
-      id: "sie-vprobe38", modality: "cryo", manufacturer: "Siemens Healthineers", origin: "ex-Endocare / Varian",
+      id: "sie-vprobe38", modality: "cryo", manufacturer: "Varian (Siemens Healthineers)", origin: "ex-Endocare",
       system: "Cryocare CS / Cryocare Pro", name: "V-Probe 3.8 · Cryocare 1.7 / 2.4 / 3.8 · PerCryo", variant: "droites / angle droit", gauge: "1,7 mm ≈16G · 2,4 mm ≈13G · 3,8 mm ≈9G", diameter_mm: null,
       agent: "Argon (décongélation hélium)", protocol: null,
       zones: [], spacing: null, multi: null,
