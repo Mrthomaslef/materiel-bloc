@@ -77,7 +77,7 @@
   }
 
   /* ---------------- Abaques ---------------- */
-  const MODS = [["all", "Tous"], ["cryo", "❄️ Cryo"], ["rf-tumeur", "🔥 RF tumeurs"], ["rf-os", "🦴 RF os"], ["rf-neuro", "🧠 RF nerfs"], ["ect", "⚡ ECT"]];
+  const MODS = [["all", "Tous"], ["cryo", "❄️ Cryo"], ["rf-tumeur", "🔥 RF tumeurs"], ["rf-os", "🦴 RF os"], ["rf-neuro", "🧠 RF nerfs"]];  // ECT : onglet dédié en bas (pas de puce en double)
   let fMod = S.fMod || "all";
   const devKey = d => d.modality === "rf" ? "rf-" + d.family : d.modality;
   /* Aiguilles les plus utilisées à Cochin (trames CRO officielles + check-list bloc de l'Agenda RI) */
@@ -99,7 +99,6 @@
   function renderChips() {
     $("#mod-chips").innerHTML = MODS.map(([v, l]) => `<button class="chip ${fMod === v ? "on" : ""}" data-v="${v}">${l}</button>`).join("");
     $("#mod-chips").querySelectorAll("button").forEach(b => b.onclick = () => {
-      if (b.dataset.v === "ect") return showTab("ect");
       fMod = b.dataset.v; S.fMod = fMod; save(); renderChips(); renderList();
     });
   }
